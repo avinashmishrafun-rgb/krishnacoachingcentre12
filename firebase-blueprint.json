@@ -1,0 +1,376 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator registry document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile storing role and linked student ID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "mobile": { "type": "string", "maxLength": 20 },
+        "role": { "type": "string", "enum": ["admin", "student"] },
+        "studentId": { "type": "string", "maxLength": 40 },
+        "studentDocId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled student record with personal details, academic track, and fee setting (PII protected).",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "fatherName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "motherName": { "type": "string", "maxLength": 120 },
+        "dob": { "type": "string", "maxLength": 20 },
+        "mobile": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "className": { "type": "string", "maxLength": 40 },
+        "board": { "type": "string", "enum": ["CBSE", "ICSE", "UP Board", "Foundation", "Entrance"] },
+        "subjects": { "type": "array", "description": "Up to 10 enrolled subjects." },
+        "admissionDate": { "type": "string", "maxLength": 20 },
+        "monthlyFee": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "inactive", "alumni"] },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "userId", "name", "fatherName", "mobile", "className", "board", "subjects", "admissionDate", "monthlyFee", "status", "isSample", "createdAt", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Public faculty directory entry managed by admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "qualification": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "experience": { "type": "string", "maxLength": 80 },
+        "classes": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "isDirector": { "type": "boolean" },
+        "order": { "type": "number" },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "qualification", "subject", "experience", "classes", "bio", "isDirector", "order", "isSample", "createdAt"]
+    },
+    "CourseClass": {
+      "title": "CourseClass",
+      "description": "Class and course offering shown publicly and managed by admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "enum": ["School Board", "Foundation", "Entrance Prep"] },
+        "board": { "type": "string", "maxLength": 80 },
+        "subjects": { "type": "array" },
+        "medium": { "type": "string", "maxLength": 80 },
+        "monthlyFee": { "type": "number" },
+        "schedule": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "board", "subjects", "medium", "monthlyFee", "schedule", "description", "isSample", "createdAt"]
+    },
+    "Admission": {
+      "title": "Admission",
+      "description": "Online admission application submitted by students/parents.",
+      "type": "object",
+      "properties": {
+        "applicationNumber": { "type": "string", "maxLength": 40, "pattern": "^ADM-[0-9]{4}-[0-9]{3,6}$" },
+        "applicantUid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "fatherName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "motherName": { "type": "string", "maxLength": 120 },
+        "dob": { "type": "string", "maxLength": 20 },
+        "mobile": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "className": { "type": "string", "maxLength": 40 },
+        "board": { "type": "string", "enum": ["CBSE", "ICSE", "UP Board", "Foundation", "Entrance"] },
+        "subjects": { "type": "array" },
+        "previousSchool": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "remarks": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicationNumber", "applicantUid", "studentName", "fatherName", "mobile", "className", "board", "subjects", "status", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance entry for a student.",
+      "type": "object",
+      "properties": {
+        "studentDocId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "className": { "type": "string", "maxLength": 40 },
+        "date": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "status": { "type": "string", "enum": ["present", "absent", "late"] },
+        "remarks": { "type": "string", "maxLength": 200 },
+        "markedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentDocId", "studentId", "userId", "studentName", "className", "date", "status", "markedBy", "createdAt"]
+    },
+    "FeeRecord": {
+      "title": "FeeRecord",
+      "description": "Monthly fee ledger entry and receipt data.",
+      "type": "object",
+      "properties": {
+        "receiptNumber": { "type": "string", "maxLength": 40 },
+        "studentDocId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "className": { "type": "string", "maxLength": 40 },
+        "month": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "balanceAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["paid", "partial", "pending"] },
+        "paymentDate": { "type": "string", "maxLength": 20 },
+        "paymentMode": { "type": "string", "enum": ["cash", "upi", "bank_transfer", "cheque", "none"] },
+        "remarks": { "type": "string", "maxLength": 240 },
+        "reminderCount": { "type": "number" },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["receiptNumber", "studentDocId", "studentId", "userId", "studentName", "className", "month", "totalAmount", "paidAmount", "balanceAmount", "status", "paymentMode", "isSample", "createdAt", "updatedAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Downloadable notes, worksheets, syllabus guides, and PYQs.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "className": { "type": "string", "maxLength": 40 },
+        "board": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "chapter": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "enum": ["notes", "worksheet", "syllabus", "pyq"] },
+        "medium": { "type": "string", "enum": ["English", "Hindi", "Bilingual"] },
+        "summary": { "type": "string", "maxLength": 400 },
+        "content": { "type": "string", "maxLength": 12000 },
+        "resourceUrl": { "type": "string", "maxLength": 500 },
+        "isPublic": { "type": "boolean" },
+        "uploadedBy": { "type": "string", "maxLength": 120 },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "className", "board", "subject", "type", "medium", "summary", "content", "isPublic", "uploadedBy", "isSample", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Public notice or class announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["admission", "exam", "holiday", "event", "general"] },
+        "targetClass": { "type": "string", "maxLength": 60 },
+        "pinned": { "type": "boolean" },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "category", "targetClass", "pinned", "authorName", "isSample", "createdAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Student result, rank, and academic honor roll highlight.",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "score": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "maxLength": 120 },
+        "rankText": { "type": "string", "maxLength": 120 },
+        "board": { "type": "string", "maxLength": 60 },
+        "className": { "type": "string", "maxLength": 40 },
+        "session": { "type": "string", "maxLength": 30 },
+        "description": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentName", "score", "title", "rankText", "board", "className", "session", "featured", "isSample", "createdAt"]
+    },
+    "OnlineExam": {
+      "title": "OnlineExam",
+      "description": "Online MCQ examination with timer and negative marking rules.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "className": { "type": "string", "maxLength": 40 },
+        "board": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "durationMinutes": { "type": "number" },
+        "marksPerQuestion": { "type": "number" },
+        "negativeMarking": { "type": "number" },
+        "published": { "type": "boolean" },
+        "instructions": { "type": "string", "maxLength": 600 },
+        "questions": { "type": "array", "description": "Up to 30 MCQ objects." },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "className", "board", "subject", "durationMinutes", "marksPerQuestion", "negativeMarking", "published", "instructions", "questions", "createdBy", "isSample", "createdAt", "updatedAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Submitted student online exam result and performance breakdown.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "maxLength": 128 },
+        "examTitle": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "className": { "type": "string", "maxLength": 40 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "studentId": { "type": "string", "maxLength": 40 },
+        "score": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "wrongCount": { "type": "number" },
+        "unattemptedCount": { "type": "number" },
+        "negativeMarksDeducted": { "type": "number" },
+        "timeTakenSeconds": { "type": "number" },
+        "selectedAnswers": { "type": "array" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "examTitle", "subject", "className", "studentUid", "studentName", "studentId", "score", "totalMarks", "percentage", "correctCount", "wrongCount", "unattemptedCount", "negativeMarksDeducted", "timeTakenSeconds", "selectedAnswers", "published", "createdAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Public parent or student testimonial.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "maxLength": 120 },
+        "quote": { "type": "string", "maxLength": 600 },
+        "session": { "type": "string", "maxLength": 30 },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "role", "quote", "session", "isSample", "createdAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Contact form inquiry from website visitors.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobile": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "className": { "type": "string", "maxLength": 40 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["new", "contacted", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "mobile", "className", "message", "status", "createdAt"]
+    },
+    "MetaFlag": {
+      "title": "MetaFlag",
+      "description": "System initialization metadata document (e.g. demoSeeded).",
+      "type": "object",
+      "properties": {
+        "demoSeeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["demoSeeded", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin UID documents."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user account profiles and roles."
+    },
+    "/students/{studentDocId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student master records (PII protected)."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Public faculty directory."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/CourseClass" },
+      "description": "Public classes and course listings."
+    },
+    "/admissions/{applicationId}": {
+      "schema": { "$ref": "#/entities/Admission" },
+      "description": "Online admission applications."
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance records."
+    },
+    "/fees/{feeId}": {
+      "schema": { "$ref": "#/entities/FeeRecord" },
+      "description": "Monthly fee ledger and receipt records."
+    },
+    "/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterial" },
+      "description": "Study materials and downloadable notes."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Latest institute announcements."
+    },
+    "/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Topper results and student achievements."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/OnlineExam" },
+      "description": "Online MCQ examination definitions."
+    },
+    "/exam_results/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Student online examination results."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Public parent and student testimonials."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Public contact inquiries."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/MetaFlag" },
+      "description": "One-time demo seed flag and configuration metadata."
+    }
+  }
+}

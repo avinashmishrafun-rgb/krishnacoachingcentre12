@@ -1,0 +1,6 @@
+{
+  "name": "Krishna Coaching Center",
+  "description": "Smart learning management system and official website for Krishna Coaching Center, Kadipur, Sultanpur, UP — Classes 6 to 12 (CBSE, ICSE, UP Board), IIT/NEET Foundation, Navodaya & Sainik School prep.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
